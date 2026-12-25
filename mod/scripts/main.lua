@@ -41,8 +41,10 @@ local function guarded(what, fn, ...)
   end
 end
 
-local hooked, problem = pcall(game.onPick, function(blueprint)
-  guarded("noting the blueprint you picked", live.pick, live, blueprint)
+local hooked, problem = pcall(game.onPick, function(read)
+  guarded("noting the blueprint you picked", function()
+    live:pick(read())
+  end)
 end)
 if not hooked then
   AF.log("the overlay will not know which blueprint you pick: " .. tostring(problem))

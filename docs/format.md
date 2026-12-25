@@ -7,23 +7,23 @@
 | `schema` | `1`. It changes when a reader made for the old format would misread the new one |
 | `mod` | Version of the mod |
 | `session` | A number that differs every time the game starts |
+| `written` | Unix time in seconds. If it is not recent, the game closed or the mod stopped: nothing in the file is true any more |
 | `state` | See below |
 
 `state` is one of:
 
 | State | Meaning | Written |
 |---|---|---|
-| `menu` | No world is open | Once |
-| `loading` | A world was just opened: its containers are not all counted yet | Once |
+| `menu` | No world is open | Every 3 seconds |
+| `loading` | A world was just opened: its containers are not all counted yet | Every 3 seconds |
 | `playing` | The file has the numbers below | About once a second |
-| `multiplayer` | There are other players: no numbers | Once |
-| `unreadable` | Something could not be read, as after a game update: no numbers | Once |
+| `multiplayer` | There are other players: no numbers | Every 3 seconds |
+| `unreadable` | Something could not be read, as after a game update: no numbers | Every 3 seconds |
 
 Only with `playing`:
 
 | Field | What it is |
 |---|---|
-| `written` | Unix time in seconds. If it is not recent, the game closed or stopped: do not call the numbers live |
 | `world` | Name of the world's folder in `SaveGames` |
 | `days` | Finished days. The game shows one more |
 | `seconds` | Seconds into the current day |

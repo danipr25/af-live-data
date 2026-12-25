@@ -58,7 +58,7 @@ return {
       lu.assertEquals(r.at(nil, 0, 5).state, "menu")
       lu.assertEquals(r.at(WORLD, 1, 5).state, "loading")
       lu.assertEquals(r.at(WORLD, 16, 2).state, "loading")
-      lu.assertEquals(#r.written, 2) -- a state without data is written once
+      lu.assertEquals(#r.written, 2) -- a state without data is not written at every step
       local data = r.at(WORLD, 16)
       lu.assertEquals(data.state, "playing")
       lu.assertEquals(data.stored, { Stone = 50 })
@@ -75,6 +75,33 @@ return {
       lu.assertEquals(#r.logs, 1)
       r.containers[3] = 5
       lu.assertEquals(r.at(WORLD, 22, 20).stored, { Stone = 45 })
+    end,
+
+    testContainersThatComeAndGoAreNotCountedTwiceNorMissed = function()
+      local r = rig()
+      r.at(WORLD, 0)
+      r.at(WORLD, 20, 3)
+      for _ = 1, 30 do -- what the player holds is a container too, and it is empty
+        table.insert(r.containers, 1, 0)
+        lu.assertEquals(r.at(WORLD, 20).stored, { Stone = 50 })
+        table.remove(r.containers, 1)
+        lu.assertEquals(r.at(WORLD, 20).stored, { Stone = 50 })
+      end
+      r.containers[5] = 20 -- and with all that, the round ends
+      for _ = 1, 10 do
+        table.insert(r.containers, 1, 0)
+        r.at(WORLD, 21)
+        table.remove(r.containers, 1)
+        r.at(WORLD, 21)
+      end
+      lu.assertEquals(r.at(WORLD, 21).stored, { Stone = 60 })
+    end,
+
+    testAStateWithoutDataIsRepeated = function()
+      local r = rig()
+      r.at(nil, 0)
+      lu.assertEquals(r.at(nil, 2).written, 0)
+      lu.assertEquals(r.at(nil, 3).written, 3)
     end,
 
     testNoPlayerOrOtherPlayersGiveNoNumbers = function()

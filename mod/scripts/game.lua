@@ -40,7 +40,12 @@ local function addSlots(slots, totals)
 end
 
 function game.containers()
-  return FindAllOf("IngredientContainerComponent") or {}
+  local found = FindAllOf("IngredientContainerComponent")
+  -- Nothing found is a world without containers, unless a game update renamed them.
+  if not found and not isValid(StaticFindObject("/Script/BeltTD.IngredientContainerComponent")) then
+    error("the containers are not there: the game changed")
+  end
+  return found or {}
 end
 
 -- Adds a storage container to the totals. The same rule as the overlay has for a save: a settled building whose id has
@@ -98,15 +103,17 @@ function game.readPlayer()
   return { days = state.TimeDay.GameDays, seconds = state.TimeDay.GameSeconds, carried = carried, today = today }
 end
 
--- Calls fn({ folder, name, workshop }) when the player takes a blueprint in hand.
+-- Calls fn(read) when the player takes a blueprint in hand. read() gives { folder, name, workshop }, or raises.
 function game.onPick(fn)
   RegisterHook("/Script/BeltTD.SpatialCloneState:EnterBlueprintMode", function(_, index)
-    local value = index:get()
-    fn({
-      folder = value.RelativeFolder:ToString(),
-      name = value.IndexName:ToString(),
-      workshop = value.Workshop == true,
-    })
+    fn(function()
+      local value = index:get()
+      return {
+        folder = value.RelativeFolder:ToString(),
+        name = value.IndexName:ToString(),
+        workshop = value.Workshop == true,
+      }
+    end)
   end)
 end
 

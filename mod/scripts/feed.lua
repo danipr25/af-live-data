@@ -3,6 +3,8 @@
 local feed = {}
 
 feed.SCHEMA = 1
+-- Seconds between two writes of a state without data, so that a reader can tell it is still so.
+local REPEAT = 3
 
 local Feed = {}
 Feed.__index = Feed
@@ -31,12 +33,13 @@ function Feed:logOnce(text)
   end
 end
 
-function Feed:write(state, extra)
+function Feed:write(state, now, extra)
   local data = extra or {}
   data.schema = feed.SCHEMA
   data.mod = self.options.version
   data.session = self.options.session
   data.state = state
+  data.written = now
   local ok, problem = pcall(self.options.write, data)
   if not ok then
     self:logOnce("could not write the file, trying again: " .. tostring(problem))
@@ -44,10 +47,10 @@ function Feed:write(state, extra)
   return ok
 end
 
--- A state without data is written once, not every second.
-function Feed:writeState(state)
-  if self.state ~= state and self:write(state) then
+function Feed:writeState(state, now)
+  if (self.state ~= state or now - self.writtenAt >= REPEAT) and self:write(state, now) then
     self.state = state
+    self.writtenAt = now
   end
 end
 
@@ -62,7 +65,7 @@ end
 function Feed:tick(world, now)
   if not world then
     self.generation = nil
-    self:writeState("menu")
+    self:writeState("menu", now)
     return
   end
   if world.generation ~= self.generation then
@@ -74,7 +77,7 @@ function Feed:tick(world, now)
     self.options.sweep:reset()
   end
   if now < self.startAt then
-    self:writeState("loading")
+    self:writeState("loading", now)
     return
   end
   if self.state == "multiplayer" and self.wait > 0 then
@@ -93,18 +96,17 @@ function Feed:tick(world, now)
   self.wait = self.options.every
   local ok, now_, why = pcall(self.options.read)
   if ok and not now_ then
-    self:writeState(why)
+    self:writeState(why, now)
     return
   end
   if not ok then
     self:logOnce("could not read the player: " .. tostring(now_))
   end
   if not ok or not self.options.sweep.stored then
-    self:writeState("unreadable")
+    self:writeState("unreadable", now)
     return
   end
-  local written = self:write("playing", {
-    written = now,
+  local written = self:write("playing", now, {
     world = world.title,
     days = now_.days,
     seconds = now_.seconds,

@@ -17,4 +17,6 @@ What crashes the game: `GetOwner` on a component of a template (the outer is saf
 
 Cost in the world with 231 containers: 20 containers per step take 0.75 ms, all of them 6.4 ms. That is why they are read in turns.
 
+Not verified: a blueprint in a subfolder. Every pick seen was at the root, with `RelativeFolder` empty; what it holds for the others is assumed.
+
 Not verified: multiplayer. `AActor.Role` (dump only, 1.1.5023) and the number of player controllers are used only to stay silent there.

@@ -1,6 +1,9 @@
 -- Adds up the containers a few at a time, so that no frame pays for all of them. Pure Lua with no game access.
 local sweep = {}
 
+-- Rounds in a row that may be cut short by a change in the list.
+local MAX_BROKEN = 3
+
 local Sweep = {}
 Sweep.__index = Sweep
 
@@ -17,6 +20,7 @@ end
 
 function Sweep:restart()
   self.next = 1
+  self.count = nil
   self.totals = {}
   self.problem = nil
 end
@@ -25,11 +29,14 @@ end
 function Sweep:reset()
   self:restart()
   self.stored = nil
+  self.broken = 0
 end
 
 -- Reads the next containers. The list is asked for again at every step because a container kept from one frame to the
--- next may have been demolished; if that moves the others, one may be counted twice or missed until the next round.
--- After the last one the totals are published in self.stored. A round with a container that could not be read
+-- next may have been demolished. If it is longer or shorter than before, the others have moved and some would be
+-- counted twice or missed: the round starts again and what was published stays. After a few of those in a row, as when the
+-- player keeps building, a round is read in one step.
+-- After the last container the totals are published in self.stored. A round with a container that could not be read
 -- publishes nil: materials the player has must not be reported as missing. Returns that problem, once per round.
 function Sweep:step()
   local ok, list = pcall(self.list)
@@ -37,7 +44,15 @@ function Sweep:step()
     self:reset()
     return tostring(list)
   end
-  local last = math.min(#list, self.next + self.slice - 1)
+  if self.count and self.count ~= #list then
+    self:restart()
+    self.broken = self.broken + 1
+  end
+  self.count = #list
+  local last = #list
+  if self.broken < MAX_BROKEN then
+    last = math.min(last, self.next + self.slice - 1)
+  end
   for index = self.next, last do
     local okRead, problem = pcall(self.read, list[index], self.totals)
     if not okRead then
@@ -50,6 +65,7 @@ function Sweep:step()
   end
   local problem = self.problem
   self.stored = not problem and self.totals or nil
+  self.broken = 0
   self:restart()
   return problem
 end
