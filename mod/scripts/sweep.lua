@@ -34,8 +34,8 @@ end
 
 -- Reads the next containers. The list is asked for again at every step because a container kept from one frame to the
 -- next may have been demolished. If it is longer or shorter than before, the others have moved and some would be
--- counted twice or missed: the round starts again and what was published stays. After a few of those in a row, as when the
--- player keeps building, a round is read in one step.
+-- counted twice or missed: the round starts again and what was published stays. After a few of those in a row, as when
+-- the player keeps building, a round is read in one step.
 -- After the last container the totals are published in self.stored. A round with a container that could not be read
 -- publishes nil: materials the player has must not be reported as missing. Returns that problem, once per round.
 function Sweep:step()
