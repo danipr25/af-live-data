@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "af-live-data",
+  "version": "0.1.0",
+  "name": "Live Data",
+  "description": "Writes what you own to a small file while you play, for the Overlay for Alchemy Factory. Read only.",
+  "authors": ["af-modloader contributors"],
+  "license": "MIT",
+  "entrypoint": "scripts/main.lua",
+  "depends": { "af-modloader": ">=0.1.0 <0.2.0", "af-modloader-api": ">=0.1.4 <0.2.0" }
+}
