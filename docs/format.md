@@ -1,6 +1,8 @@
 # The file
 
-`<game>\mods\.data\af-live-data.json`, one JSON object, UTF-8. It is written aside, the old one is removed and the new one takes its name: a reader finds the whole file or, for an instant, none. Never half of it.
+`<game>\AlchemyFactory\Binaries\Win64\ue4ss\Mods\.data\af-live-data.json`, one JSON object, UTF-8. It is written aside, the old one is removed and the new one takes its name: a reader finds the whole file or, for an instant, none. Never half of it.
+
+With AF Mod Loader 0.1.4 or older the file is `<game>\mods\.data\af-live-data.json`. A newer loader leaves that old file in place and normally nothing updates it any more, but it keeps using the old folder while it cannot move the data. So when both exist, the live one is the one with the latest `written`. Do not switch to the old file just because the new one is missing for an instant.
 
 | Field | What it is |
 |---|---|
