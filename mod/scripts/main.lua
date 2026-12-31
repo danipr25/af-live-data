@@ -1,4 +1,14 @@
--- Live Data: writes what the player owns to <game>\mods\.data\af-live-data.json while they play. Read only.
+-- Live Data: writes what the player owns to ue4ss\Mods\.data\af-live-data.json while they play. Read only.
+
+-- Without AF, UE4SS started this file on its own (enabled.txt or mods.txt) and nothing here can work.
+if not AF then
+  print(
+    "[Live Data] UE4SS started this mod by itself, so this copy does nothing. AF Mod Loader starts it: delete "
+      .. "enabled.txt from the mod's folder, and its line in ue4ss\\Mods\\mods.txt if there is one.\n"
+  )
+  return
+end
+
 local api = AF.require("af-modloader-api").use(AF)
 local feed = require("feed")
 local game = require("game")
