@@ -4,7 +4,24 @@ A mod for **Alchemy Factory** that tells other programs what you own while you p
 
 Requires [AF Mod Loader](https://github.com/danipr25/af-modloader) and [AF Mod Loader API](https://github.com/danipr25/af-modloader-api) 0.1.4 or newer (0.1.x).
 
-Unofficial fan project. Alchemy Factory belongs to its developers. Status: in development, version 0.1.0. See the [changelog](CHANGELOG.md).
+Unofficial fan project. Alchemy Factory belongs to its developers. Status: version 0.1.0. See the [changelog](CHANGELOG.md).
+
+## Install
+
+1. Install AF Mod Loader and AF Mod Loader API.
+2. Close the game.
+3. Download `af-live-data-<version>.zip` from [Releases](https://github.com/danipr25/af-live-data/releases).
+4. Extract it into `<game>\mods`, so you get `<game>\mods\af-live-data\mod.json`.
+
+The mod shows nothing in the game. Its numbers appear in the overlay, which is a separate program: without it, or another program that reads the file, the mod does nothing for you.
+
+To update, delete the old `<game>\mods\af-live-data` folder first, then extract the new zip. To remove the mod, delete that folder.
+
+Every release lists the SHA-256 of its files in `SHA256SUMS.txt`, and GitHub Actions builds the files and attests them. To check a download, run `Get-FileHash -Algorithm SHA256 <file>` and compare, or use the [GitHub CLI](https://cli.github.com/):
+
+```
+gh attestation verify <file> --repo danipr25/af-live-data --signer-workflow danipr25/af-live-data/.github/workflows/release.yml
+```
 
 ## What it does
 

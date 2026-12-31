@@ -2,6 +2,6 @@
 
 All notable changes to Live Data. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). While the version is 0.x, a minor version may change how the mod behaves and says how here.
 
-## [Unreleased]
+## [0.1.0] - Unreleased
 
 - First version: writes what the player carries and stores, the time, today's counters and the last blueprint taken in hand to `<game>\mods\.data\af-live-data.json`, about once a second. Read only.
