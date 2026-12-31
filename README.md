@@ -11,11 +11,13 @@ Unofficial fan project. Alchemy Factory belongs to its developers. Status: versi
 1. Install AF Mod Loader and AF Mod Loader API.
 2. Close the game.
 3. Download `af-live-data-<version>.zip` from [Releases](https://github.com/danipr25/af-live-data/releases).
-4. Extract it into `<game>\mods`, so you get `<game>\mods\af-live-data\mod.json`.
+4. Extract it into UE4SS's `Mods` folder, `<game>\AlchemyFactory\Binaries\Win64\ue4ss\Mods` (the installer's **Open Mods folder** button opens it), so you get `ue4ss\Mods\af-live-data\mod.json`. Do not add an `enabled.txt`: AF Mod Loader starts the mod.
+
+AF Mod Loader 0.1.4 and older only look in `<game>\mods`: update it first.
 
 The mod shows nothing in the game. Its numbers appear in the overlay, which is a separate program: without it, or another program that reads the file, the mod does nothing for you.
 
-To update, delete the old `<game>\mods\af-live-data` folder first, then extract the new zip. To remove the mod, delete that folder.
+To update, delete the old `af-live-data` folder first (in `ue4ss\Mods`, or in `<game>\mods` if you installed it there), then extract the new zip. To remove the mod, delete that folder.
 
 Every release lists the SHA-256 of its files in `SHA256SUMS.txt`, and GitHub Actions builds the files and attests them. To check a download, run `Get-FileHash -Algorithm SHA256 <file>` and compare, or use the [GitHub CLI](https://cli.github.com/):
 
@@ -25,7 +27,7 @@ gh attestation verify <file> --repo danipr25/af-live-data --signer-workflow dani
 
 ## What it does
 
-About once a second it writes one small file, `<game>\mods\.data\af-live-data.json`, with:
+About once a second it writes one small file, `<game>\AlchemyFactory\Binaries\Win64\ue4ss\Mods\.data\af-live-data.json`, with:
 
 - the world you are in, and its day and time,
 - what you carry and what is in your storage containers,
